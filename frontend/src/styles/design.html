@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberProtect Dashboard</title>
+    <style>
+        /* --- Google Font --- */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        /* --- CSS Variables (Theme) --- */
+        :root {
+            --bg-primary: #0D1117; /* GitHub Dark BG */
+            --bg-secondary: #161B22; /* GitHub Dark Panel */
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent-green: #238636;
+            --accent-green-hover: #2ea043;
+            --accent-blue: #388bfd;
+            --accent-red: #da3633;
+            --glass-bg: rgba(30, 41, 59, 0.4); /* Slate 800 with alpha */
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* --- Global Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* --- Main Layout --- */
+        .dashboard-container {
+            display: flex;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-header svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .sidebar-nav {
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link svg {
+            width: 20px;
+            height: 20px;
+            opacity: 0.8;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background-color: rgba(56, 139, 253, 0.15); /* Blue tint */
+            color: var(--accent-blue);
+        }
+
+        .nav-link.active {
+            font-weight: 600;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            font-size: 12px;
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+
+        /* --- Main Content Area --- */
+        .main-content {
+            flex: 1;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .main-header {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* --- Glass Widgets --- */
+        .widget {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            padding: 24px;
+        }
+
+        .widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .widget-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* --- Main Grid Layout --- */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 24px;
+        }
+
+        /* --- Widget Specific Styles --- */
+        
+        /* 1. File Upload */
+        .upload-widget {
+            grid-column: 1 / 2;
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 32px;
+            text-align: center;
+            background: rgba(0,0,0,0.1);
+            transition: background-color 0.2s ease;
+        }
+        .upload-area:hover {
+            background: rgba(56, 139, 253, 0.05);
+            border-color: var(--accent-blue);
+        }
+        .upload-icon {
+            width: 48px;
+            height: 48px;
+            color: var(--accent-blue);
+            margin-bottom: 16px;
+        }
+        .upload-text {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        .upload-hint {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .upload-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+        }
+        
+        /* 2. Simulation Widget */
+        .simulation-widget {
+            grid-column: 2 / 3;
+        }
+        .sim-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .sim-output {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            height: 150px;
+            overflow-y: auto;
+            color: var(--text-secondary);
+        }
+
+        /* 3. History Widget */
+        .history-widget {
+            grid-column: 1 / 3; /* Span full width */
+        }
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background-color: rgba(0,0,0,0.15);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .history-file {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .history-file-name {
+            font-weight: 500;
+        }
+        .history-file-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .history-result {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .history-entropy {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        .status-badge.benign {
+            background-color: rgba(35, 134, 54, 0.2);
+            color: #3fb950;
+        }
+        .status-badge.suspect {
+            background-color: rgba(218, 54, 51, 0.2);
+            color: #f85149;
+        }
+
+        /* 4. Phishing Logs Widget */
+        .phishing-widget {
+            grid-column: 1 / 3; /* Span full width */
+        }
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+        .phishing-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .phishing-table th,
+        .phishing-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .phishing-table th {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .phishing-table td {
+            font-size: 14px;
+        }
+        .phishing-table .mono {
+            font-family: 'Courier New', Courier, monospace;
+            color: var(--text-secondary);
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-primary {
+            background-color: var(--accent-green);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: var(--accent-green-hover);
+        }
+        .btn-secondary {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            border-color: var(--text-primary);
+        }
+        .btn-icon {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        .btn-icon:hover {
+            color: var(--text-primary);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .upload-widget, .simulation-widget, .history-widget, .phishing-widget {
+                grid-column: 1 / -1; /* All widgets stack */
+            }
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .sidebar-nav {
+                flex-direction: row;
+                margin-top: 0;
+            }
+            .nav-link {
+                padding: 8px 12px;
+            }
+            .nav-link span { /* Hide text on mobile nav */
+                display: none;
+            }
+            .sidebar-footer {
+                display: none;
+            }
+            .main-content {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div>
+                <div class="sidebar-header">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-3zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12.99H5V6.3l7-3.11v9.8z"></path></svg>
+                    <span>CyberProtect</span>
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="#dashboard" class="nav-link active">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM4 12a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM4 18a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2z"></path></svg>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#ransomware" class="nav-link">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 10v.01M10 10H10"></path></svg>
+                        <span>Ransomware</span>
+                    </a>
+                    <a href="#phishing" class="nav-link">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.212-1.72l-1.313-.562a1 1 0 01-.63-1.49l.562-1.313a2 2 0 00-1.72-1.212l-1.313.562a1 1 0 01-1.49-.63l.562-1.313a2 2 0 00-1.212-1.72l-1.313.562a1 1 0 01-1.49-.63L10.57 3.57A2 2 0 008.85 2.36l-.563 1.313a1 1 0 01-.63 1.49l-1.313.562a2 2 0 00-1.212 1.72l.562 1.313a1 1 0 01-.63 1.49l-1.313.562a2 2 0 00-1.212 1.72l.562 1.313a1 1 0 01.63 1.49l-.562 1.313a2 2 0 001.212 1.72l1.313-.562a1 1 0 011.49.63l-.562 1.313a2 2 0 001.72 1.212l1.313-.562a1 1 0 011.49.63l-.562 1.313a2 2 0 001.212 1.72l1.313-.562a1 1 0 011.49.63l.562 1.313a2 2 0 001.72-1.212l-.562-1.313a1 1 0 01.63-1.49l1.313-.562a2 2 0 001.212-1.72l-.562-1.313a1 1 0 01.63-1.49l1.313-.562z"></path></svg>
+                        <span>Phishing Logs</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="sidebar-footer">
+                <p>&copy; 2025 CyberProtect Suite</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <h1 class="main-header">Dashboard Overview</h1>
+
+            <div class="main-grid">
+
+                <div id="ransomware" class="widget upload-widget">
+                    <div class="widget-header">
+                        <h2 class="widget-title">Ransomware Detection</h2>
+                    </div>
+                    <div class="upload-area">
+                        <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-4-4V7a4 4 0 014-4h.586a1 1 0 01.707.293l2 2C10.464 5.757 11.21 6 12 6h4a4 4 0 014 4v3m-4 5v6m0 0v-6m0 6h.01M16 16l-4-4-4 4"></path></svg>
+                        <p class="upload-text">Drag & drop your file here</p>
+                        <p class="upload-hint">or click to browse</p>
+                    </div>
+                    <div class="upload-actions">
+                        <button class="btn btn-primary">Analyze File</button>
+                        <button class="btn btn-secondary">Choose File</button>
+                    </div>
+                </div>
+
+                <div class="widget simulation-widget">
+                    <div class="widget-header">
+                        <h2 class="widget-title">Sandbox Simulation</h2>
+                    </div>
+                    <div class="sim-buttons">
+                        <button class="btn btn-secondary">Simulate Encrypt</button>
+                        <button class="btn btn-secondary">Simulate Recover</button>
+                    </div>
+                    <pre class="sim-output">Simulation output will appear here...</pre>
+                </div>
+
+                <div class="widget history-widget">
+                    <div class="widget-header">
+                        <h2 class="widget-title">Recent Analyses</h2>
+                        <button class="btn btn-secondary">Clear History</button>
+                    </div>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <div class="history-file">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                <div>
+                                    <div class="history-file-name">invoice_FINAL.pdf</div>
+                                    <div class="history-file-time">2025-11-08 17:30:12</div>
+                                </div>
+                            </div>
+                            <div class="history-result">
+                                <span class="history-entropy">6.8912</span>
+                                <span class="status-badge benign">BENIGN</span>
+                                <button class="btn-icon">🗑</button>
+                            </div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-file">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                <div>
+                                    <div class="history-file-name">data.zip.encrypted</div>
+                                    <div class="history-file-time">2025-11-08 17:29:45</div>
+                                </div>
+                            </div>
+                            <div class="history-result">
+                                <span class="history-entropy">7.9884</span>
+                                <span class="status-badge suspect">SUSPECT</span>
+                                <button class="btn-icon">🗑</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="phishing" class="widget phishing-widget">
+                    <div class="widget-header">
+                        <h2 class="widget-title">Phishing Logs</h2>
+                        <button class="btn btn-primary">Refresh Logs</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="phishing-table">
+                            <thead>
+                                <tr>
+                                    <th>URL</th>
+                                    <th>Status</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="mono">http://paypal-login-security.com/</td>
+                                    <td><span class="status-badge suspect">PHISHING</span></td>
+                                    <td>2025-11-08 17:31:05</td>
+                                </tr>
+                                <tr>
+                                    <td class="mono">https://google.com</td>
+                                    <td><span class="status-badge benign">SAFE</span></td>
+                                    <td>2025-11-08 17:30:19</td>
+                                </tr>
+                                <tr>
+                                    <td class="mono">http://my-bank-verify-now.net/</td>
+                                    <td><span class="status-badge suspect">PHISHING</span></td>
+                                    <td>2025-11-08 17:28:11</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div> </main>
+    </div>
+
+</body>
+</html>

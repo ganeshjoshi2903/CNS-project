@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Blocked by CyberProtect</title>
+  <style>body{font-family:Arial;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0} .card{background:#1a1a1a;padding:24px;border-radius:12px;width:90%;max-width:720px;text-align:center}</style>
+</head>
+<body>
+  <div class="card">
+    <h1>⚠ Blocked by CyberProtect</h1>
+    <p id="msg">This site was blocked because it is suspected to be a phishing site.</p>
+    <p><a id="orig" href="#" target="_blank">Open original (unsafe)</a> — only if you understand the risk.</p>
+    <p style="font-size:12px;color:#bbb">Demo warning from CyberProtect mini project.</p>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const orig = params.get('u') || '';
+    document.getElementById('orig').href = orig;
+    document.getElementById('msg').innerText = orig ? `Blocked: ${orig}` : `Blocked site`;
+  </script>
+</body>
+</html>

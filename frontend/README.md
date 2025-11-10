@@ -1,0 +1,1 @@
+Frontend: run `npm install` and `npm start` in the frontend folder (requires create-react-app environment).
